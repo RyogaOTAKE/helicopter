@@ -1,0 +1,128 @@
+:root {
+  --paper: #F7F2E9;
+  --ink: #1B1B20;
+  --ink-soft: rgba(27, 27, 32, 0.45);
+  --accent: #FF4F30;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior: none;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial,
+    "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Noto Sans JP", sans-serif;
+  color: var(--ink);
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#hud {
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+#hud.on { opacity: 1; }
+
+/* paper-colored text + difference blend stays legible over both the
+   paper sky and the ink terrain */
+#dist {
+  font-size: clamp(20px, 4vmin, 30px);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: var(--paper);
+  mix-blend-mode: difference;
+}
+
+#best-hud {
+  margin-top: 2px;
+  font-size: clamp(10px, 2vmin, 13px);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: rgba(247, 242, 233, 0.55);
+  mix-blend-mode: difference;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  text-align: center;
+  pointer-events: none;
+  padding: env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
+  transition: opacity 0.35s ease;
+}
+.overlay.hidden { opacity: 0; }
+
+.overlay h1 {
+  font-size: clamp(56px, 14vmin, 120px);
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  margin-left: 0.16em; /* optically recenter against letter-spacing */
+}
+.overlay h1 .dot { color: var(--accent); }
+
+.overlay .lead {
+  font-size: clamp(14px, 3vmin, 18px);
+  letter-spacing: 0.18em;
+  color: var(--ink);
+}
+
+.overlay .hint {
+  margin-top: 1.6em;
+  font-size: clamp(11px, 2.2vmin, 14px);
+  letter-spacing: 0.24em;
+  color: var(--ink-soft);
+  animation: pulse 2.2s ease-in-out infinite;
+}
+
+.overlay .label {
+  font-size: clamp(11px, 2.2vmin, 14px);
+  letter-spacing: 0.34em;
+  color: var(--ink-soft);
+}
+
+.overlay .score {
+  font-size: clamp(48px, 12vmin, 100px);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.overlay .best {
+  font-size: clamp(11px, 2.4vmin, 15px);
+  letter-spacing: 0.22em;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+.overlay .best.record { color: var(--accent); }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
